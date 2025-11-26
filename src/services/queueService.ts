@@ -3,10 +3,12 @@ import { config } from "../config";
 import { RenderJob } from "../types";
 
 export const renderQueue = new Bull<RenderJob>("video-render", {
-    redis: {
-        host: config.redis.host,
-        port: config.redis.port,
-    },
+  redis: {
+    host: config.redis.host,
+    port: config.redis.port,
+    username: config.redis.username,
+    password: config.redis.password,
+  },
 });
 
 // Clean up completed jobs after 24 hours
